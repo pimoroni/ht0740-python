@@ -1,6 +1,6 @@
 from i2cdevice import BitField, Device, Register
 
-__version__ = '0.0.2'
+__version__ = "0.0.2"
 
 
 class IOItem:
@@ -13,17 +13,17 @@ class IOItem:
 
     def state(self):
         if self.inverted:
-            return ~self.i2c_object.get('OUTPUT').value >> self.pin_io & 1
+            return ~self.i2c_object.get("OUTPUT").value >> self.pin_io & 1
         else:
-            return self.i2c_object.get('OUTPUT').value >> self.pin_io & 1
+            return self.i2c_object.get("OUTPUT").value >> self.pin_io & 1
 
     def set(self, state):
         if self.enabled:
             if self.inverted:
                 state = 1 - state
-            value = self.i2c_object.get('OUTPUT').value
+            value = self.i2c_object.get("OUTPUT").value
             mask = 1 << self.pin_io
-            self.i2c_object.set('OUTPUT', value=((value & ~mask) | ((state << self.pin_io) & mask)))
+            self.i2c_object.set("OUTPUT", value=((value & ~mask) | ((state << self.pin_io) & mask)))
 
     def on(self):
         self.set(1)
@@ -33,14 +33,14 @@ class IOItem:
 
     def toggle(self):
         if self.enabled:
-            self.i2c_object.set('OUTPUT', value=self.i2c_object.OUTPUT.get_value() ^ (1 << self.pin_io))
+            self.i2c_object.set("OUTPUT", value=self.i2c_object.OUTPUT.get_value() ^ (1 << self.pin_io))
 
     def disable(self):
-        self.i2c_object.set('CONFIG', value=self.i2c_object.CONFIG.get_value() | 1 << self.pin_io)
+        self.i2c_object.set("CONFIG", value=self.i2c_object.CONFIG.get_value() | 1 << self.pin_io)
         self.enabled = False
 
     def enable(self):
-        self.i2c_object.set('CONFIG', value=self.i2c_object.CONFIG.get_value() & ~(1 << self.pin_io))
+        self.i2c_object.set("CONFIG", value=self.i2c_object.CONFIG.get_value() & ~(1 << self.pin_io))
         self.enabled = True
 
 
@@ -51,32 +51,32 @@ class PCA9554A:
         self._is_setup = False
         # Device definition
         self._pca9554a = Device(self._i2c_addr, i2c_dev=self._i2c_dev, bit_width=8, registers=(
-            Register('INPUT', 0x00, fields=(
-                BitField('value', 0xFF),
-                BitField('switch', 0b00001000),
-                BitField('led', 0b00000001)
+            Register("INPUT", 0x00, fields=(
+                BitField("value", 0xFF),
+                BitField("switch", 0b00001000),
+                BitField("led", 0b00000001)
             )),
-            Register('OUTPUT', 0x01, fields=(
-                BitField('value', 0xFF),
-                BitField('switch', 0b00001000),
-                BitField('led', 0b00000001)
+            Register("OUTPUT", 0x01, fields=(
+                BitField("value", 0xFF),
+                BitField("switch", 0b00001000),
+                BitField("led", 0b00000001)
             )),
-            Register('INVERT', 0x02, fields=(
-                BitField('value', 0xFF),
-                BitField('switch', 0b00001000),
-                BitField('led', 0b00000001)
+            Register("INVERT", 0x02, fields=(
+                BitField("value", 0xFF),
+                BitField("switch", 0b00001000),
+                BitField("led", 0b00000001)
             )),
-            Register('CONFIG', 0x03, fields=(
-                BitField('value', 0xFF),
-                BitField('switch', 0b00001000),
-                BitField('led', 0b00000001)
+            Register("CONFIG", 0x03, fields=(
+                BitField("value", 0xFF),
+                BitField("switch", 0b00001000),
+                BitField("led", 0b00000001)
             )),
         ))
         #  Set IO configuration for driving switch and LED
-        self._pca9554a.set('OUTPUT',
+        self._pca9554a.set("OUTPUT",
                            switch=0,
                            led=1)
-        self._pca9554a.set('CONFIG',
+        self._pca9554a.set("CONFIG",
                            switch=0,
                            led=0)
         self.led_enable = True
