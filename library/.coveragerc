@@ -1,4 +1,0 @@
-[run]
-source = ht0740
-omit =
-    .tox/*
