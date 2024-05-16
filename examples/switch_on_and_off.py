@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import time
+
 from ht0740 import HT0740
 
 print("""switch_on_and_off.py - Switches the switch and LED using the on and off methods.
