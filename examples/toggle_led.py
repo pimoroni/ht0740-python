@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import time
+
 from ht0740 import HT0740
 
 print("""toggle_led.py - Toggles LED on and off using the toggle method.

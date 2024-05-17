@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import time
+
 from ht0740 import HT0740
 
 print("""switch_state.py - Switches the switch and LED using the state method.

@@ -1,12 +1,4 @@
-import sys
-from i2cdevice import MockSMBus
-import mock
-
-
-def test_setup():
-    sys.modules['smbus'] = mock.Mock()
-    sys.modules['smbus'].SMBus = MockSMBus
-    import ht0740
+def test_setup(smbus2, ht0740):
     switch = ht0740.HT0740()
     switch.on()
     switch.off()
