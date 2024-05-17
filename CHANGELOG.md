@@ -1,3 +1,9 @@
+1.0.0
+-----
+
+* Port to hatch/pyproject.toml
+* Bump i2cdevice to >= 1.0.0
+
 0.0.2
 -----
 
