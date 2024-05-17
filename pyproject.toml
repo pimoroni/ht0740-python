@@ -111,6 +111,8 @@ ignore = [
 ]
 
 [tool.pimoroni]
-apt_packages = ["git"]
+apt_packages = []
 configtxt = []
-commands = ["false"]
+commands = [
+    "sudo raspi-config nonint do_i2c 0"
+]
