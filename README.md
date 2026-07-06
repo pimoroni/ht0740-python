@@ -36,4 +36,3 @@ cd ht0740-python
 ```
 source ~/.virtualenvs/pimoroni/bin/activate
 ```
-
