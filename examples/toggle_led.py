@@ -15,7 +15,7 @@ switch.enable()
 
 try:
     while True:
-        print("LED state: {}".format(switch.led.state()))
+        print(f"LED state: {switch.led.state()}")
         switch.led.toggle()
         time.sleep(1)
 

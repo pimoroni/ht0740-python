@@ -16,7 +16,7 @@ state = 1
 
 try:
     while True:
-        print("Switch state: {}".format(state))
+        print(f"Switch state: {state}")
         switch.switch.set(state)
         switch.led.set(state)
         time.sleep(1)

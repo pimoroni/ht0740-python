@@ -16,7 +16,7 @@ switch.enable()
 try:
     while True:
         switch.toggle()
-        print("Switch state: {} LED state: {}".format(switch.switch.state(), switch.led.state()))
+        print(f"Switch state: {switch.switch.state()} LED state: {switch.led.state()}")
         time.sleep(1)
 
 except KeyboardInterrupt:
