@@ -1,6 +1,11 @@
+from importlib.metadata import PackageNotFoundError, version
+
 from i2cdevice import BitField, Device, Register
 
-__version__ = "1.0.0"
+try:
+    __version__ = version("ht0740")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 
 class IOItem:
